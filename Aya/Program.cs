@@ -37,4 +37,8 @@ await WebApplication
         AyaPostRequest,
         AyaGetResponse,
         AyaPostResponse
-    >(migration.ToFrozenDictionary(), AyaJsonContext.Default.Options, "Aya");
+    >(
+        migration.ToFrozenDictionary(),
+        "Aya",
+        builder => builder.Services.AddSingleton(AyaJsonContext.Default.Options)
+    );
