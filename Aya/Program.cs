@@ -4,11 +4,12 @@ using Aya.Contract.Models;
 using Aya.Contract.Services;
 using Aya.Db.Services;
 using Nestor.Db.Helpers;
+using Nestor.Db.LiteDb.Helpers;
 using Zeus.Helpers;
 
-InsertHelper.AddDefaultInsert(
+DefaultBsonDocument.AddDefaultBsonDocument(
     nameof(FileEntity),
-    i => new FileEntity[] { new() { Id = i } }.CreateInsertQuery()
+    i => new FileEntity { Id = i }.ToBsonDocument()
 );
 
 var migration = new Dictionary<int, string>();
