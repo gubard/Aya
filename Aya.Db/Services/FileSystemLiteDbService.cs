@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Aya.Contract.Helpers;
 using Aya.Contract.Models;
 using Aya.Contract.Services;
+using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Nestor.Db.LiteDb.Services;
@@ -16,7 +17,7 @@ public sealed class FileSystemLiteDbService
         IFileSystemDbCache
 {
     public FileSystemLiteDbService(
-        IDatabaseFactory factory,
+        IUltraLiteDatabaseFactory factory,
         IFactory<DbValues> dbValuesFactory,
         IFactory<DbServiceOptions> factoryOptions
     )
@@ -75,6 +76,8 @@ public sealed class FileSystemLiteDbService
             {
                 db.AddEntities(userId, idempotentId, isUseEvents, creates);
                 db.DeleteEntities(userId, idempotentId, isUseEvents, request.DeleteIds);
+
+                return TaskHelper.ConfiguredCompletedTask;
             },
             ct
         );
@@ -131,6 +134,8 @@ public sealed class FileSystemLiteDbService
                 {
                     collection.Delete(Query.In("_id", deleteIds));
                 }
+
+                return TaskHelper.ConfiguredCompletedTask;
             },
             ct
         );
@@ -154,7 +159,7 @@ public sealed class FileSystemLiteDbService
                         .ToArray();
                 }
 
-                return response;
+                return TaskHelper.FromResult(response);
             },
             ct
         );
