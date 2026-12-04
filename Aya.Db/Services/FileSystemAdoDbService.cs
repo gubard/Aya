@@ -15,8 +15,8 @@ public sealed class FileSystemAdoDbService
         IFileSystemDbService,
         IFileSystemDbCache
 {
-    public FileSystemAdoDbService(IAdoDatabaseFactory factory, ILogger logger)
-        : base(factory, logger) { }
+    public FileSystemAdoDbService(IAdoDatabaseFactory factory, ILoggerFactory logger)
+        : base(factory, logger.CreateLogger<FileSystemAdoDbService>()) { }
 
     public override ConfiguredValueTaskAwaitable<Result<AyaGetResponse>> GetAsync(
         AyaGetRequest request,
