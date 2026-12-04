@@ -54,10 +54,18 @@ public sealed class FileSystemAdoDbService
         await database.ExecuteAsync(
             async command =>
             {
-                await command.ExecuteNonQueryAsync(creates.CreateInsertQuery(), ct);
-                await command.ExecuteNonQueryAsync(request.DeleteIds.CreateDeleteFilesQuery(), ct);
+                if (creates.Length > 0)
+                {
+                    await command.ExecuteNonQueryAsync(creates.CreateInsertQuery(), ct);
+                }
 
-                return TaskHelper.ConfiguredCompletedTask;
+                if (request.DeleteIds.Length > 0)
+                {
+                    await command.ExecuteNonQueryAsync(
+                        request.DeleteIds.CreateDeleteFilesQuery(),
+                        ct
+                    );
+                }
             },
             ct
         );
