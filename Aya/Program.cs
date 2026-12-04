@@ -34,7 +34,7 @@ await WebApplication
     .CreateBuilder(args)
     .CreateAndRunZeusApp<
         IFileSystemService,
-        FileSystemLiteDbService,
+        FileSystemAdoDbService,
         AyaGetRequest,
         AyaPostRequest,
         AyaGetResponse,
