@@ -4,7 +4,7 @@ using Nestor.Db.Models;
 
 namespace Aya.Contract.Models;
 
-public sealed class AyaPostResponse : IValidationErrors, IPostResponse
+public sealed class AyaPostResponse : IPostResponse
 {
     public List<ValidationError> ValidationErrors { get; } = [];
     public EventEntity[] Events { get; set; } = [];

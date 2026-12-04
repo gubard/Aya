@@ -7,7 +7,6 @@ using Gaia.Models;
 using Gaia.Services;
 using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Models;
-using Nestor.Db.Services;
 using UltraLiteDB;
 
 namespace Aya.Db.Services;
@@ -28,7 +27,7 @@ public sealed class FileSystemLiteDbService
         _factoryOptions = factoryOptions;
     }
 
-    public override ConfiguredValueTaskAwaitable<AyaGetResponse> GetAsync(
+    public override ConfiguredValueTaskAwaitable<Result<AyaGetResponse>> GetAsync(
         AyaGetRequest request,
         CancellationToken ct
     )
@@ -142,7 +141,10 @@ public sealed class FileSystemLiteDbService
         );
     }
 
-    private async ValueTask<AyaGetResponse> GetCore(AyaGetRequest request, CancellationToken ct)
+    private async ValueTask<Result<AyaGetResponse>> GetCore(
+        AyaGetRequest request,
+        CancellationToken ct
+    )
     {
         var response = new AyaGetResponse();
         var database = await Factory.CreateAsync(ct);
