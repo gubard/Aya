@@ -1,17 +1,18 @@
 ﻿using System.Collections.Frozen;
+using Nestor.Db.Models;
 
 namespace Aya.Contract.Helpers;
 
 public static class AyaMigration
 {
-    public static readonly FrozenDictionary<int, string> Migrations;
+    public static readonly FrozenDictionary<string, SqlQuery> Migrations;
 
     static AyaMigration()
     {
-        Migrations = new Dictionary<int, string>
+        Migrations = new Dictionary<string, SqlQuery>
         {
             {
-                4,
+                "0000_00_00_07_01",
                 @"
 CREATE TABLE IF NOT EXISTS Files (
     Id TEXT PRIMARY KEY NOT NULL,
