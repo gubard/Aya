@@ -8,9 +8,8 @@ using Nestor.Db.LiteDb.Helpers;
 using Nestor.Db.Models;
 using Zeus.Helpers;
 
-DefaultBsonDocument.AddDefaultBsonDocument(
-    nameof(FileEntity),
-    i => new FileEntity { Id = i }.ToBsonDocument()
+DefaultBsonDocument.AddDefaultBsonDocument(nameof(FileEntity), i =>
+    new FileEntity { Id = i }.ToBsonDocument()
 );
 
 var migration = new Dictionary<string, SqlQuery>();
@@ -39,8 +38,6 @@ await WebApplication
         AyaPostRequest,
         AyaGetResponse,
         AyaPostResponse
-    >(
-        migration.ToFrozenDictionary(),
-        "Aya",
-        builder => builder.Services.AddSingleton(AyaJsonContext.Default.Options)
+    >(migration.ToFrozenDictionary(), "Aya", builder =>
+        builder.Services.AddSingleton(AyaJsonContext.Default.Options)
     );
